@@ -1,0 +1,96 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: public/uploads
+public_folder: /uploads
+
+site_url: https://pirithhub.online
+display_url: https://pirithhub.online
+logo_url: https://pirithhub.online/favicon.svg
+
+locale: si
+
+collections:
+  - name: pirith
+    label: "පිරිත් & ගාථා"
+    label_singular: "Pirith Item"
+    folder: src/data/pirith-content
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: slug
+    extension: json
+    format: json
+    summary: "{{fields.subsection_number}}. {{fields.title_si}} ({{fields.main_section}})"
+    sortable_fields: ["subsection_number", "main_section", "title_si"]
+    view_filters:
+      - label: "Published"
+        field: status
+        pattern: published
+      - label: "Draft"
+        field: status
+        pattern: draft
+    fields:
+      - { label: "ID", name: id, widget: number, required: true }
+      - label: "ප්‍රධාන කොටස (Main Section)"
+        name: main_section
+        widget: select
+        options:
+          - "පිරිත් පේ කිරීම"
+          - "මහ පිරිත"
+          - "පළමු වෙනි බණවාර"
+          - "දෙ වෙනි බණවාර"
+          - "දම්සක් දෙසුම"
+          - "අතිරේක දේශනා"
+          - "හමාර දේශනා"
+          - "උපග්‍රන්ථය"
+      - { label: "අංකය (Subsection Number)", name: subsection_number, widget: string }
+      - { label: "සිංහල නම (Sinhala Title)", name: title_si, widget: string }
+      - { label: "පාලි නම (Pali/English Title)", name: title_pali, widget: string }
+      - { label: "මුල් පිටුව (Original Page)", name: original_page, widget: string }
+      - label: "කෙටි හැඳින්වීම (Description)"
+        name: description
+        widget: text
+        required: false
+        hint: "Brief Sinhala description of this section"
+      - label: "ගාථා පාඨය (Chant Text)"
+        name: chant_text
+        widget: text
+        required: false
+        hint: "Pali or Sinhala chant text. Use newlines for verse breaks."
+      - label: "සිංහල අදහස (Sinhala Meaning)"
+        name: meaning_si
+        widget: text
+        required: false
+        hint: "Sinhala explanation or meaning"
+      - label: "PDF Link"
+        name: pdf_url
+        widget: string
+        required: false
+        hint: "External PDF URL (Google Drive, Dropbox, etc.)"
+        default: ""
+      - label: "MP3 Link"
+        name: mp3_url
+        widget: string
+        required: false
+        hint: "External MP3 URL (Google Drive, SoundCloud, etc.)"
+        default: ""
+      - label: "SEO Title"
+        name: seo_title
+        widget: string
+        required: false
+        hint: "Example: රතන සූත්‍රය – Ratana Sutta | PirithHub"
+      - label: "Meta Description"
+        name: meta_description
+        widget: text
+        required: false
+      - label: "URL Slug"
+        name: slug
+        widget: string
+        hint: "Example: ratana-sutta (lowercase, hyphens only)"
+        pattern: ['^[a-z0-9-]+$', "Lowercase letters, numbers, and hyphens only"]
+      - label: "Status"
+        name: status
+        widget: select
+        options: ["published", "draft"]
+        default: "draft"
